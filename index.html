@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha lista de leitura</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Minha lista de leitura</h1>
+    <input type="text" id="titulo" placeholder="Nome do livro ou mangá">
+    <button id="adicionar">Adicionar</button>
+
+    <ul id="lista"></ul>
+    <script>
+        const campo = document.getElementById('titulo');
+        const botao = document.getElementById('adicionar');
+        const lista = document.getElementById('lista');
+
+    let livros =  JSON.parse(localStorage.getItem('livros')) || [];
+    
+    function mostrar() {
+        lista.innerHTML = '';
+        livros.forEach(function(livro, posicao) {
+            const item = document.createElement('li');
+            item.textContent = livro;
+
+            const remover = document.createElement('button');
+            remover.textContent = 'Remover';
+            remover.addEventListener('click', function() {
+                livros.splice(posicao, 1);
+                salvar();
+                mostrar();
+            });
+            item.appendChild(remover);
+            lista.appendChild(item);
+        });
+    }
+
+    function salvar() {
+        localStorage.setItem('livros', JSON.stringify(livros));
+    }
+
+    botao.addEventListener('click', () => {
+        const texto = campo.value.trim();
+        if (texto === "") return;
+        livros.push(texto);
+        salvar();
+        mostrar();
+        campo.value = '';
+    });
+
+    mostrar();
+</script>
+
+</body>
+</html>
